@@ -174,6 +174,14 @@ class TestTextractor(unittest.TestCase):
         )
         self.assertMarkdown("<h2>The <code>config</code> file</h2>", "## The `config` file")
 
+        # Inline code wrapped in bold or italic formatting is still inline code
+        self.assertMarkdown("<ul><li><strong><code>--flag</code></strong></li></ul>", "- `--flag`")
+        self.assertMarkdown("<p><em><code>pip install txtai</code></em></p>", "`pip install txtai`")
+        self.assertMarkdown(
+            "<table><tr><th>Option</th></tr><tr><td><b><code>path</code></b></td></tr></table>",
+            "|Option|\n|---|\n|`path`|",
+        )
+
         # Tables
         self.assertMarkdown(
             "<table><tr><th>Header1</th><th>Header2</th></tr><tr><td>Test1</td><td>Test2</td></tr></table>",

@@ -476,7 +476,12 @@ class HTMLToMarkdown(Pipeline):
             True if node is an inline code node, False otherwise
         """
 
-        return node.name == "code" and node.parent is not None and (node.parent.name in ("p", "li", "td", "th", "a") or self.isheader(node.parent))
+        # Look past bold and italic formatting wrapped around the code, e.g. <li><strong><code>
+        parent = node.parent
+        while parent is not None and parent.name in ("b", "strong", "i", "em"):
+            parent = parent.parent
+
+        return node.name == "code" and parent is not None and (parent.name in ("p", "li", "td", "th", "a") or self.isheader(parent))
 
     def isheader(self, node):
         """
